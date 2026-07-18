@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinx Daily Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Shown until the person is signed in -->
+  <div id="authView">
+    <header>
+      <p class="masthead">Personal Accounts &mdash; Kept Daily</p>
+      <h1>Tinx Daily Ledger</h1>
+    </header>
+    <section>
+      <h2>Sign in</h2>
+      <form class="entry-form" id="authForm">
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input type="text" id="authEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input type="text" id="authPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" id="signInBtn">Sign in</button>
+        <button type="button" id="signUpBtn" class="ghost-solid">Create account</button>
+      </form>
+      <p class="auth-note" id="authNote"></p>
+      <p class="hint">First time here? Click "Create account" once — after that, always use "Sign in".</p>
+    </section>
+  </div>
+
+  <!-- Shown once signed in -->
+  <div id="appView" style="display:none">
+    <header>
+      <div class="header-row">
+        <div>
+          <p class="masthead">Personal Accounts &mdash; Kept Daily</p>
+          <h1>Tinx Daily Ledger</h1>
+        </div>
+        <button type="button" class="ghost" id="signOutBtn">Sign out</button>
+      </div>
+      <div class="total-stamp">
+        <span class="label">Grand total banked</span>
+        <span class="amount" id="grandTotal">£0.00</span>
+      </div>
+    </header>
+
+    <div class="stubs">
+      <div class="stub">
+        <span class="label">This week</span>
+        <span class="value" id="weekTotal">£0.00</span>
+      </div>
+      <div class="stub">
+        <span class="label">This month</span>
+        <span class="value" id="monthTotal">£0.00</span>
+      </div>
+    </div>
+
+    <section>
+      <h2>Add an entry <span class="hint">leave it as zero on days you earn nothing</span></h2>
+      <form class="entry-form" id="entryForm">
+        <div class="field">
+          <label for="entryDate">Date</label>
+          <input type="date" id="entryDate" required>
+          <span class="field-error" id="dateError"></span>
+        </div>
+        <div class="field">
+          <label for="entryAmount">Amount (£)</label>
+          <input type="number" id="entryAmount" step="0.01" min="0" placeholder="0.00" required>
+          <span class="field-error"></span>
+        </div>
+        <button type="submit">Add entry</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Amount</th><th></th></tr>
+        </thead>
+        <tbody id="entryBody">
+          <tr class="empty-row"><td colspan="3">Loading&hellip;</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Goals <span class="hint">saved in order &mdash; drag a card to reorder, the first goal fills before the next one starts</span></h2>
+      <form class="goal-form" id="goalForm">
+        <div class="field">
+          <label for="goalName">Goal name</label>
+          <input type="text" id="goalName" placeholder="e.g. New laptop" required>
+        </div>
+        <div class="field">
+          <label for="goalTarget">Target (£)</label>
+          <input type="number" id="goalTarget" step="0.01" min="1" placeholder="0.00" required>
+        </div>
+        <button type="submit">Add goal</button>
+      </form>
+      <div class="goal-stack" id="goalStack"></div>
+    </section>
+
+    <footer>Backed by Supabase &mdash; your figures live in your own database, private to your account.</footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
